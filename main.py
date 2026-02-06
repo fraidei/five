@@ -11,7 +11,7 @@ def main():
     
     template_path = os.path.join(data_dir, 'template.docx')
     basic_data_path = os.path.join(data_dir, 'basic_data.xlsx')
-    tech_req_path = os.path.join(data_dir, 'technical_requirements.txt')
+    tech_req_path = os.path.join(data_dir, 'technical_requirements.docx')
     output_path = os.path.join(data_dir, 'generated_bidding_document.docx')
     
     # 检查文件是否存在
@@ -30,9 +30,9 @@ def main():
     print("技术要求书解析完成。")
     
     # 3. 合并数据
-    # 将解析出的技术要求内容放入 'technical_requirements' 字段，对应模版中的 {{technical_requirements}}
+    # 将解析出的技术要求内容放入 '技术要求' 字段，对应模版中的 {{技术要求}}
     full_data = basic_data.copy()
-    full_data['technical_requirements'] = tech_requirements_content
+    full_data['技术要求'] = tech_requirements_content
     
     # 4. 填充模版
     print("正在生成招标文件...")

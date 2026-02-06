@@ -34,7 +34,7 @@ def main():
     st.sidebar.header("📂 1. 上传文件")
     
     template_file = st.sidebar.file_uploader("上传招标文件模版 (.docx)", type=['docx'])
-    tech_req_file = st.sidebar.file_uploader("上传技术要求书 (.txt)", type=['txt'])
+    tech_req_file = st.sidebar.file_uploader("上传技术要求书 (.docx, .txt)", type=['docx', 'txt'])
     basic_data_file = st.sidebar.file_uploader("上传基础数据 (.xlsx)", type=['xlsx'])
 
     # 初始化 session state
@@ -90,7 +90,7 @@ def main():
                 source = "基础数据"
                 status = "✅ 就绪"
                 sample = str(basic_data[key])[:20] + "..." if len(str(basic_data[key])) > 20 else str(basic_data[key])
-            elif key == 'technical_requirements':
+            elif key == '技术要求':
                 source = "技术要求书"
                 if tech_content:
                     status = "✅ 就绪"
@@ -125,7 +125,7 @@ def main():
             # 准备完整数据
             full_data = basic_data.copy()
             if tech_content:
-                full_data['technical_requirements'] = tech_content
+                full_data['技术要求'] = tech_content
             
             with st.spinner("正在生成文档..."):
                 success = fill_template(st.session_state.template_path, output_path, full_data)

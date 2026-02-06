@@ -35,7 +35,7 @@ def main():
     
     template_path = os.path.join(data_dir, 'template.docx')
     basic_data_path = os.path.join(data_dir, 'basic_data.xlsx')
-    tech_req_path = os.path.join(data_dir, 'technical_requirements.txt')
+    tech_req_path = os.path.join(data_dir, 'technical_requirements.docx')
 
     if not os.path.exists(template_path):
         print(f"错误：模版文件不存在 {template_path}")
@@ -53,10 +53,10 @@ def main():
     
     # 构造完整的数据源字典用于匹配
     all_data = basic_data.copy()
-    # 特殊处理技术要求书，通常它对应一个特定的占位符，比如 'technical_requirements'
-    # 这里我们假设如果提取到了内容，就认为 technical_requirements 有数据
+    # 特殊处理技术要求书，通常它对应一个特定的占位符，比如 '技术要求'
+    # 这里我们假设如果提取到了内容，就认为 技术要求 有数据
     if tech_content:
-        all_data['technical_requirements'] = "EXIST" # 仅用于标记存在
+        all_data['技术要求'] = "EXIST" # 仅用于标记存在
 
     # 3. 匹配与标记
     print("-" * 30)
@@ -70,7 +70,7 @@ def main():
         if key in basic_data:
             source = "基础数据"
             status = f"✅ 就绪 (值: {basic_data[key][:10]}...)"
-        elif key == 'technical_requirements':
+        elif key == '技术要求':
             source = "技术要求书"
             if tech_content:
                 status = "✅ 就绪 (已提取标星项)"

@@ -1,4 +1,5 @@
 import pandas as pd
+from docx import Document
 
 def load_basic_data(filepath):
     """
@@ -21,17 +22,25 @@ def load_basic_data(filepath):
 
 def parse_technical_requirements(filepath):
     """
-    解析技术要求书文本文件，提取标星（*）项内容。
+    解析技术要求书文件（支持 .txt 和 .docx），提取标星（*）项内容。
     """
     starred_items = []
     try:
-        with open(filepath, 'r', encoding='utf-8') as f:
-            lines = f.readlines()
-            for line in lines:
-                stripped_line = line.strip()
+        if filepath.lower().endswith('.docx'):
+            doc = Document(filepath)
+            for para in doc.paragraphs:
+                stripped_line = para.text.strip()
                 if stripped_line.startswith('*'):
-                    # 去掉开头的 * 并添加到列表
                     starred_items.append(stripped_line[1:].strip())
+        else:
+            # 默认尝试按文本文件读取
+            with open(filepath, 'r', encoding='utf-8') as f:
+                lines = f.readlines()
+                for line in lines:
+                    stripped_line = line.strip()
+                    if stripped_line.startswith('*'):
+                        # 去掉开头的 * 并添加到列表
+                        starred_items.append(stripped_line[1:].strip())
         
         # 将提取的内容拼接成一个字符串，或者根据需求返回列表
         # 这里为了填充 {{technical_requirements}}，拼接为带换行的字符串
