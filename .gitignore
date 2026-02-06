@@ -32,6 +32,7 @@ venv/
 .idea/
 .vscode/
 *.swp
+.DS_Store
 
 # Project specific
 data/generated_*.docx
